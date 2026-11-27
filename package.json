@@ -1,0 +1,7 @@
+{
+  "name": "mafia",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/engine.test.mjs", "bots": "node tests/bots.mjs" },
+  "devDependencies": { "firebase": "10.14.1" }
+}
