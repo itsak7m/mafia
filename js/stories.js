@@ -91,7 +91,10 @@ export function morningStory(last, names) {
 }
 
 export function voteLine(last, names, seed = 0) {
-  if (!last.out) return last.tie ? 'تعادل! ما حدا طلع.' : 'الشعب قرّر: ولا حدا بيطلع هالمرة.';
+  if (!last.out) {
+    if (last.revote) return 'تعادل!';
+    return last.tie ? 'تعادل! ما حدا طلع.' : 'الشعب قرّر: ولا حدا بيطلع هالمرة.';
+  }
   const p = names[last.out];
   return pickIdx(VOTED, seed)(p.name, x(p.g));
 }
